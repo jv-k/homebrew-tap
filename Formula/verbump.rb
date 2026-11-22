@@ -1,8 +1,8 @@
 class Verbump < Formula
   desc "Release tool for Git projects: SemVer bump, CHANGELOG, tag, push"
   homepage "https://github.com/jv-k/VerBump"
-  url "https://github.com/jv-k/VerBump/archive/refs/tags/v4.4.0.tar.gz"
-  sha256 "b4cc84dbc8d81701c469c60b79f46db6bb680722fe65f6d0e2b1ffd59665037d"
+  url "https://github.com/jv-k/VerBump/archive/refs/tags/v4.5.0.tar.gz"
+  sha256 "59170be619d6ecc61b22b0eba40dff951aa873696cc48950ac9c58c40f977cc1"
   license "MIT"
 
   depends_on "bash"
