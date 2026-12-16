@@ -5,11 +5,13 @@ Homebrew tap for [jv-k](https://github.com/jv-k)'s tools.
 | Formula | Installs | What it is |
 | ------- | -------- | ---------- |
 | `verbump` | `VerBump` | [**VerBump**](https://github.com/jv-k/VerBump) — a release tool for Git projects: SemVer bump, CHANGELOG, tag, push |
+| `webports` | `webports` | [**webports**](https://github.com/jv-k/webports) — lists the web servers running on this machine, in a table that fits the terminal |
 
 ## Install
 
 ```sh
 brew install jv-k/tap/verbump
+brew install jv-k/tap/webports
 ```
 
 or, in two steps:

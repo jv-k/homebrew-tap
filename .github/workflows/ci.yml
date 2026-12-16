@@ -41,3 +41,14 @@ jobs:
 
       - name: Test
         run: brew test --verbose jv-k/tap/verbump
+
+      - name: Install webports
+        run: brew install --formula jv-k/tap/webports
+
+      - name: Smoke-test webports
+        run: |
+          webports --version
+          webports --all
+
+      - name: Test webports
+        run: brew test --verbose jv-k/tap/webports
