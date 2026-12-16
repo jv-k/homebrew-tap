@@ -24,10 +24,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # url: where the formula downloads a release; {tag} is vX.Y.Z and
+          # {version} is X.Y.Z. webports names its source archive, a
+          # release asset whose bytes never change, unlike GitHub's
+          # archive/refs/tags tarballs.
           - formula: verbump
             repo: jv-k/VerBump
+            url: https://github.com/jv-k/VerBump/archive/refs/tags/{tag}.tar.gz
           - formula: webports
             repo: jv-k/webports
+            url: https://github.com/jv-k/webports/releases/download/{tag}/webports-{version}.tar.gz
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -41,24 +47,34 @@ jobs:
           tag="$(gh api "repos/${{ matrix.repo }}/tags" --paginate --jq '.[].name' \
                  | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
           [ -n "$tag" ] || { echo "no stable tag found" >&2; exit 1; }
-          current="$(grep -Eo 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+' Formula/${{ matrix.formula }}.rb | sed 's|refs/tags/||')"
+          current="$(grep -E '^  url ' Formula/${{ matrix.formula }}.rb | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
           echo "tag=$tag"         >> "$GITHUB_OUTPUT"
           echo "current=$current" >> "$GITHUB_OUTPUT"
 
       - name: Update url and sha256
+        id: update
         if: steps.latest.outputs.tag != steps.latest.outputs.current
         run: |
           tag="${{ steps.latest.outputs.tag }}"
-          curl -fsSL -o release.tar.gz "https://github.com/${{ matrix.repo }}/archive/refs/tags/${tag}.tar.gz"
+          url="${{ matrix.url }}"
+          url="${url//\{tag\}/$tag}"
+          url="${url//\{version\}/${tag#v}}"
+          # A release asset appears a minute or two after its tag. If it is
+          # not there yet, leave the formula alone; the next run bumps it.
+          if ! curl -fsSL -o release.tar.gz "$url"; then
+            echo "no download at $url yet; the next run will try again"
+            exit 0
+          fi
           sha="$(sha256sum release.tar.gz | cut -d' ' -f1)"
           rm release.tar.gz
-          sed -i -E "s|refs/tags/v[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz|refs/tags/${tag}.tar.gz|" Formula/${{ matrix.formula }}.rb
+          sed -i -E "s|^(  url \")[^\"]*(\")$|\1${url}\2|" Formula/${{ matrix.formula }}.rb
           sed -i -E "s|^(  sha256 \")[0-9a-f]{64}(\")$|\1${sha}\2|" Formula/${{ matrix.formula }}.rb
-          grep -q "refs/tags/${tag}.tar.gz" Formula/${{ matrix.formula }}.rb
+          grep -qF "  url \"${url}\"" Formula/${{ matrix.formula }}.rb
           grep -q "$sha" Formula/${{ matrix.formula }}.rb
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit, push and re-run CI
-        if: steps.latest.outputs.tag != steps.latest.outputs.current
+        if: steps.update.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

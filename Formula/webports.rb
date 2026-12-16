@@ -2,6 +2,7 @@ class Webports < Formula
   desc "List the web servers running on this machine in a table that fits the terminal"
   homepage "https://github.com/jv-k/webports"
   # url and sha256 are rewritten by bump-formula.yml on each new stable tag.
+  # The url names the release's source archive, whose bytes never change.
   url "https://github.com/jv-k/webports/archive/refs/tags/v0.1.0.tar.gz"
   sha256 "53579d60edfa6aacc00e6d77a06c6063e504fe93e9419fd2610445cf528bf06a"
   license "MIT"
