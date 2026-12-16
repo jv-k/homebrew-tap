@@ -3,8 +3,8 @@ class Webports < Formula
   homepage "https://github.com/jv-k/webports"
   # url and sha256 are rewritten by bump-formula.yml on each new stable tag.
   # The url names the release's source archive, whose bytes never change.
-  url "https://github.com/jv-k/webports/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "53579d60edfa6aacc00e6d77a06c6063e504fe93e9419fd2610445cf528bf06a"
+  url "https://github.com/jv-k/webports/releases/download/v0.2.0/webports-0.2.0.tar.gz"
+  sha256 "1593977c9a588e8f9aabcacecc7bc571521edd7ba79a0ee942a76e790a7e5228"
   license "MIT"
   head "https://github.com/jv-k/webports.git", branch: "main"
 
