@@ -1,5 +1,5 @@
 class Webports < Formula
-  desc "List the web servers running on this machine in a table that fits the terminal"
+  desc "List the HTTP and HTTPS servers listening on this machine"
   homepage "https://github.com/jv-k/webports"
   # url and sha256 are rewritten by bump-formula.yml on each new stable tag.
   # The url names the release's source archive, whose bytes never change.
